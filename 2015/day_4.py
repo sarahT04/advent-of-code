@@ -2,18 +2,32 @@
 # start with at least five (p1) and six (p2) zeroes.
 
 import hashlib
-from utils import get_puzzle_string
+import sys, os
+# Add parent folder of 'advent_of_code' to sys.path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils.utils import get_puzzle_string
 
-def main() -> int:
+def p1() -> int:
+    count = 5
+    i = 1
+    while True:
+        candidate_string = f"{get_puzzle_string()}{i:05}"
+        res = hashlib.md5(candidate_string.encode()).hexdigest()
+        if res.startswith("0" * count):
+            return i
+        i += 1
+
+def p2() -> int:
+    count = 6
     i = 1
     while True:
         candidate_string = f"{get_puzzle_string()}{i:06}"
         res = hashlib.md5(candidate_string.encode()).hexdigest()
-        if (res[:6] == "000000"):
+        if res.startswith("0" * count):
             return i
         i += 1
-    return 0
 
 if __name__ == "__main__":
-    print(main())
+    print(p1())
+    print(p2())
     

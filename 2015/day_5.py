@@ -1,5 +1,7 @@
-
-from utils import get_puzzle_list
+import sys, os
+# Add parent folder of 'advent_of_code' to sys.path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils.utils import get_puzzle_list
 
 """
 Now, a nice string is one with all of the following properties:

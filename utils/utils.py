@@ -4,7 +4,6 @@ FOLDER = Path("input")
 FILE_PREFIX = "input_"
 PY_PREFIX = "day_"
 
-
 def _get_current_day() -> str:
     import inspect, os, re
     # walk the call stack and find a caller file named like "day_<n>.py"

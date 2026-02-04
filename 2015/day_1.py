@@ -6,7 +6,6 @@ import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.utils import get_puzzle_string
 
-
 UP_CHAR = '('
 DOWN_CHAR = ')'
 UP_AMOUNT = 1
@@ -14,12 +13,24 @@ DOWN_AMOUNT = -1
 
 BASEMENT_COUNT = -1
 
+def p1():
+    count = 0
+    basement_count = 0
+    for char in get_puzzle_string():
+        if (char == UP_CHAR):
+            count += UP_AMOUNT
+            continue
+        elif (char == DOWN_CHAR):
+            count += DOWN_AMOUNT
+            continue
+    return (count, basement_count)
 
-def main(count_basement: bool = False) -> int:
+
+def p2():
     count = 0
     basement_count = 0
     for i, char in enumerate(get_puzzle_string()):
-        if (count_basement and basement_count == 0 and count == BASEMENT_COUNT):
+        if (basement_count == 0 and count == BASEMENT_COUNT):
             basement_count = i
         if (char == UP_CHAR):
             count += UP_AMOUNT
@@ -30,4 +41,5 @@ def main(count_basement: bool = False) -> int:
     return (count, basement_count)
     
 if __name__ == "__main__":
-    print(main(count_basement=True))
+    print(p1())
+    # print(p2())
